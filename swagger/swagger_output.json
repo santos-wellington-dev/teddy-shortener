@@ -1,0 +1,1209 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "version": "1.0.0",
+    "title": "API",
+    "description": "Documentação referente aos endpoints do sistema ..."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5555"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Authentication",
+      "description": "Relaciona os endpoints referentes a autenticação"
+    },
+    {
+      "name": "Users",
+      "description": "Relaciona os endpoints referentes ao usuário"
+    }
+  ],
+  "paths": {
+    "/api/": {
+      "get": {
+        "tags": [
+          "Healtcheck"
+        ],
+        "summary": "Healtcheck",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/user/": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Cria um usuário no sistema",
+        "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "example": "Wellington Santos"
+                },
+                "email": {
+                  "type": "string",
+                  "example": "well@teste.com"
+                },
+                "password": {
+                  "type": "string",
+                  "example": "123123@Abcde"
+                },
+                "confirmPassword": {
+                  "type": "string",
+                  "example": "123123@Abcde"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Criado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "Wellington Santos"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "well@teste.com"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "example": "2025-07-25T23:04:33.191Z"
+                    },
+                    "id": {
+                      "type": "string",
+                      "example": "dbda6125-1773-4170-8ef6-24fa908521cc"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "example": "2025-07-25T23:04:33.191Z"
+                    },
+                    "deletedAt": {}
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "Wellington Santos"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "well@teste.com"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "example": "2025-07-25T23:04:33.191Z"
+                    },
+                    "id": {
+                      "type": "string",
+                      "example": "dbda6125-1773-4170-8ef6-24fa908521cc"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "example": "2025-07-25T23:04:33.191Z"
+                    },
+                    "deletedAt": {}
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Obtém todos os usuários",
+        "description": "",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Número da página que deseja acessar",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Quantidade dos itens que deseja trazer",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "filter[name]",
+            "in": "query",
+            "description": "Nome do usuário",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[email]",
+            "in": "query",
+            "description": "Email do usuário",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "currentPage": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "totalItems": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "totalPages": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "content": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "dbda6125-1773-4170-8ef6-24fa908521cc"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "example": "2025-07-25T23:04:33.191Z"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "example": "2025-07-27T15:17:56.887Z"
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "Wellington Santos"
+                          },
+                          "email": {
+                            "type": "string",
+                            "example": "well@teste.com"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "currentPage": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "totalItems": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "totalPages": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "content": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "dbda6125-1773-4170-8ef6-24fa908521cc"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "example": "2025-07-25T23:04:33.191Z"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "example": "2025-07-27T15:17:56.887Z"
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "Wellington Santos"
+                          },
+                          "email": {
+                            "type": "string",
+                            "example": "well@teste.com"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/user/{id}": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Obtém um usuário pelo ID",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID do usuário"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "dbda6125-1773-4170-8ef6-24fa908521cc"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "example": "2025-07-25T23:04:33.191Z"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "example": "2025-07-27T15:17:56.887Z"
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "Wellington Santos"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "well@teste.com"
+                    }
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "dbda6125-1773-4170-8ef6-24fa908521cc"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "example": "2025-07-25T23:04:33.191Z"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "example": "2025-07-27T15:17:56.887Z"
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "Wellington Santos"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "well@teste.com"
+                    }
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Atualiza um usuário no sistema",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID do usuário"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "example": "Wellington Santos Updated"
+                },
+                "email": {
+                  "type": "string",
+                  "example": "well_updated@teste.com"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "dbda6125-1773-4170-8ef6-24fa908521cc"
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "Wellington Santos Updated"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "well_updated@teste.com"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "example": "2025-07-25T23:22:30.147Z"
+                    }
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "dbda6125-1773-4170-8ef6-24fa908521cc"
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "Wellington Santos Updated"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "well_updated@teste.com"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "example": "2025-07-25T23:22:30.147Z"
+                    }
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Deleta um usuário no sistema",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID do usuário"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Usuário deletado com sucesso"
+                    }
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Usuário deletado com sucesso"
+                    }
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Realiza o login de um usuário",
+        "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "example": "well2@teste.com"
+                },
+                "password": {
+                  "type": "string",
+                  "example": "123123@Abcde"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "token": {
+                      "type": "string",
+                      "example": "eyJhbGciOiJIUzI1NiIsInR5cC"
+                    },
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "f3a709ec-035a-45fe-929b-8825867b405c"
+                        },
+                        "email": {
+                          "type": "string",
+                          "example": "well2@teste.com"
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Wellington Santos"
+                        }
+                      }
+                    }
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "token": {
+                      "type": "string",
+                      "example": "eyJhbGciOiJIUzI1NiIsInR5cC"
+                    },
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "f3a709ec-035a-45fe-929b-8825867b405c"
+                        },
+                        "email": {
+                          "type": "string",
+                          "example": "well2@teste.com"
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Wellington Santos"
+                        }
+                      }
+                    }
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/update-password": {
+      "patch": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Atualiza a senha do usuário",
+        "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "oldPasswordr": {
+                  "type": "string",
+                  "example": "111111"
+                },
+                "password": {
+                  "type": "string",
+                  "example": "123456"
+                },
+                "confirmPassword": {
+                  "type": "string",
+                  "example": "123456"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mensagem": {
+                      "type": "string",
+                      "example": "Senha atualizada com sucesso!"
+                    }
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mensagem": {
+                      "type": "string",
+                      "example": "Senha atualizada com sucesso!"
+                    }
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/short-url/": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Cria uma URL encurtada",
+        "description": "",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "originalUrl": {
+                  "type": "string",
+                  "example": "https://teddy360.com.br/material/marco-legal-das-garantias-sancionado-entenda-o-que-muda/"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Criado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "shortUrl": {
+                      "type": "string",
+                      "example": "http://localhost/uBhSKa"
+                    },
+                    "shortCode": {
+                      "type": "string",
+                      "example": "uBhSKa"
+                    },
+                    "originalUrl": {
+                      "type": "string",
+                      "example": "https://teddy360.com.br/material/marco-legal-das-garantias-sancionado-entenda-o-que-muda/"
+                    }
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "shortUrl": {
+                      "type": "string",
+                      "example": "http://localhost/uBhSKa"
+                    },
+                    "shortCode": {
+                      "type": "string",
+                      "example": "uBhSKa"
+                    },
+                    "originalUrl": {
+                      "type": "string",
+                      "example": "https://teddy360.com.br/material/marco-legal-das-garantias-sancionado-entenda-o-que-muda/"
+                    }
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/short-url/my-urls": {
+      "get": {
+        "tags": [
+          "ShortUrl"
+        ],
+        "summary": "Obtém todas as URLs encurtadas do usuário logado",
+        "description": "",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Número da página que deseja acessar",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Quantidade dos itens que deseja trazer",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "filter[code]",
+            "in": "query",
+            "description": "Código da URL encurtada",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[originalUrl]",
+            "in": "query",
+            "description": "URL original",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[shortUrl]",
+            "in": "query",
+            "description": "URL encurtada",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "currentPage": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "totalItems": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "totalPages": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "content": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "0233813e-e7fc-47d7-8e93-e412d65585d8"
+                          },
+                          "code": {
+                            "type": "string",
+                            "example": "dZKct1"
+                          },
+                          "originalUrl": {
+                            "type": "string",
+                            "example": "https://teddy360.com.br/material/marco-legal-das-garantias-sancionado-entenda-o-que-muda1/"
+                          },
+                          "shortUrl": {
+                            "type": "string",
+                            "example": "http://localhost/dZKct1"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "example": "2025-07-27T16:01:23.219Z"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "example": "2025-07-27T16:01:23.219Z"
+                          },
+                          "userId": {
+                            "type": "string",
+                            "example": "20f87917-2c81-4878-b401-cfabad336f4d"
+                          },
+                          "userName": {
+                            "type": "string",
+                            "example": "Wellington Santos"
+                          },
+                          "userEmail": {
+                            "type": "string",
+                            "example": "well3@teste.com"
+                          },
+                          "accessCount": {
+                            "type": "number",
+                            "example": 0
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "currentPage": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "totalItems": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "totalPages": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "content": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "0233813e-e7fc-47d7-8e93-e412d65585d8"
+                          },
+                          "code": {
+                            "type": "string",
+                            "example": "dZKct1"
+                          },
+                          "originalUrl": {
+                            "type": "string",
+                            "example": "https://teddy360.com.br/material/marco-legal-das-garantias-sancionado-entenda-o-que-muda1/"
+                          },
+                          "shortUrl": {
+                            "type": "string",
+                            "example": "http://localhost/dZKct1"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "example": "2025-07-27T16:01:23.219Z"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "example": "2025-07-27T16:01:23.219Z"
+                          },
+                          "userId": {
+                            "type": "string",
+                            "example": "20f87917-2c81-4878-b401-cfabad336f4d"
+                          },
+                          "userName": {
+                            "type": "string",
+                            "example": "Wellington Santos"
+                          },
+                          "userEmail": {
+                            "type": "string",
+                            "example": "well3@teste.com"
+                          },
+                          "accessCount": {
+                            "type": "number",
+                            "example": 0
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/short-url/{id}": {
+      "patch": {
+        "tags": [
+          "ShortUrl"
+        ],
+        "summary": "Atualiza o endereço de destino de uma URL encurtada",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID da URL encurtada"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "originalUrl": {
+                  "type": "string",
+                  "example": "https://teddy360.com.br/novo-endereco/"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "dbda6125-1773-4170-8ef6-24fa908521cc"
+                    },
+                    "code": {
+                      "type": "string",
+                      "example": "uBhSKa"
+                    },
+                    "originalUrl": {
+                      "type": "string",
+                      "example": "https://teddy360.com.br/novo-endereco/"
+                    },
+                    "shortUrl": {
+                      "type": "string",
+                      "example": "http://localhost/uBhSKa"
+                    }
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "dbda6125-1773-4170-8ef6-24fa908521cc"
+                    },
+                    "code": {
+                      "type": "string",
+                      "example": "uBhSKa"
+                    },
+                    "originalUrl": {
+                      "type": "string",
+                      "example": "https://teddy360.com.br/novo-endereco/"
+                    },
+                    "shortUrl": {
+                      "type": "string",
+                      "example": "http://localhost/uBhSKa"
+                    }
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "ShortUrl"
+        ],
+        "summary": "Deleta uma URL encurtada (soft delete)",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID da URL encurtada"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "URL encurtada deletada com sucesso"
+                    }
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "URL encurtada deletada com sucesso"
+                    }
+                  },
+                  "xml": {
+                    "name": "main"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/short-url/{code}": {
+      "get": {
+        "tags": [
+          "ShortUrl"
+        ],
+        "summary": "Redireciona para a URL original e registra o acesso",
+        "description": "",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Código da URL encurtada"
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirecionamento para a URL original"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Digite Bearer + espaço + token JWT"
+      }
+    }
+  }
+}
