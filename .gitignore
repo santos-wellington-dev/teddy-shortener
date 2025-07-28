@@ -1,0 +1,13 @@
+node_modules/
+.env
+/dist
+tmp
+uploads
+/build
+coverage
+
+# volume mysql
+dbdata
+
+/docs
+/swagger/swagger_output.json
