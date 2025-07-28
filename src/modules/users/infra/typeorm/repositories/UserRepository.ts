@@ -1,4 +1,5 @@
 import { injectable } from 'tsyringe';
+import { ILike, Not } from 'typeorm';
 
 import { User } from '../entities/User';
 import type {
@@ -13,7 +14,6 @@ import { AppDataSource } from '@/shared/infra/typeorm';
 import { hashPassword } from '@/shared/util/Password';
 import { AbstractTransactionRepository } from '@/shared/container/providers/transaction-manager/AbstractTransactionRepository';
 import { TransactionManager } from '@/shared/container/providers/transaction-manager/TransactionManager';
-import { ILike, Not } from 'typeorm';
 
 @injectable()
 export class UserRepository

@@ -1,4 +1,5 @@
 import { inject, injectable } from 'tsyringe';
+
 import { generateShortCode } from '../../../shared/util/GenerateShortCode';
 import { IShortUrlRepository } from '../repositories/IShortUrlRepository';
 import { CreateShortUrl } from '../dtos/CreateShortUrlDTO';

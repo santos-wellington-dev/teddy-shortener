@@ -1,6 +1,7 @@
 import { container, inject, injectable } from 'tsyringe';
 
 import { IUserRepository } from '../repositories/IUserRepository';
+
 import { GetUserByIdUseCase } from './GetUserByIdUseCase';
 
 @injectable()

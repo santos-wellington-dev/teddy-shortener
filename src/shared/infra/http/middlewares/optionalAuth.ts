@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
+
 import { verifyToken } from '../../../../modules/authentication/useCases/manageToken';
 import { logger } from '../../../container/providers/logger';
 

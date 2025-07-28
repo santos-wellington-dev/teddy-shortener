@@ -1,7 +1,8 @@
 import { Column, Entity, Index, JoinColumn, ManyToOne } from 'typeorm';
 
-import { AbstractEntity } from '@/shared/infra/typeorm/entities/AbstractEntity';
 import { ShortUrl } from './ShortUrl';
+
+import { AbstractEntity } from '@/shared/infra/typeorm/entities/AbstractEntity';
 
 @Entity('url_access_logs')
 export class UrlAccessLog extends AbstractEntity {

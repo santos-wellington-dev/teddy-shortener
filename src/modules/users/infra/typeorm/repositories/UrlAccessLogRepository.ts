@@ -1,13 +1,14 @@
 import { injectable } from 'tsyringe';
 
-import { AppDataSource } from '@/shared/infra/typeorm';
-import { AbstractTransactionRepository } from '@/shared/container/providers/transaction-manager/AbstractTransactionRepository';
-import { TransactionManager } from '@/shared/container/providers/transaction-manager/TransactionManager';
 import {
   IUrlAccessLogRepository,
   UrlAccessLogSaveInput,
 } from '../../../repositories/IUrlAccessLogRepository';
 import { UrlAccessLog } from '../entities/UrlAccessLog';
+
+import { AppDataSource } from '@/shared/infra/typeorm';
+import { AbstractTransactionRepository } from '@/shared/container/providers/transaction-manager/AbstractTransactionRepository';
+import { TransactionManager } from '@/shared/container/providers/transaction-manager/TransactionManager';
 
 @injectable()
 export class UrlAccessLogRepository

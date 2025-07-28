@@ -7,9 +7,10 @@ import {
   OneToMany,
 } from 'typeorm';
 
-import { AbstractEntity } from '@/shared/infra/typeorm/entities/AbstractEntity';
 import { User } from './User';
 import { UrlAccessLog } from './UrlAccessLog';
+
+import { AbstractEntity } from '@/shared/infra/typeorm/entities/AbstractEntity';
 
 @Entity('short_urls')
 export class ShortUrl extends AbstractEntity {

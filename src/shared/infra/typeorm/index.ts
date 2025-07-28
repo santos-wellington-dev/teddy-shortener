@@ -1,8 +1,8 @@
 import 'dotenv-safe/config';
 import { DataSource, DataSourceOptions } from 'typeorm';
+import { SeederOptions } from 'typeorm-extension';
 
 import { logger } from '../../container/providers/logger';
-import { SeederOptions } from 'typeorm-extension';
 import { environment } from '../../container/providers/environment/env';
 
 const jsEnvs = ['homolog', 'production'];

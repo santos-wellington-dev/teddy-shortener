@@ -1,4 +1,5 @@
 import { sign, verify } from 'jsonwebtoken';
+
 import { environment } from '../../../shared/container/providers/environment/env';
 
 interface CreateTokenParams {

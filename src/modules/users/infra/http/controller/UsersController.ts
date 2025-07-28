@@ -2,8 +2,6 @@ import { Request, Response } from 'express';
 
 import { CreateUserUseCase } from '../../../useCases/CreateUserUseCase';
 import { CreateUserDTO } from '../../../dtos/CreateUserDTO';
-
-import { container } from '@/shared/container/providers/transaction-manager/ContainerResolveTransaction';
 import { GetUserByIdDTO } from '../../../dtos/GetUserByIdDTO';
 import { GetUserByIdUseCase } from '../../../useCases/GetUserByIdUseCase';
 import { GetAllUserDTO } from '../../../dtos/GetAllUserDTO';
@@ -11,6 +9,8 @@ import { GetAllUserUseCase } from '../../../useCases/GetAllUserUseCase';
 import { UpdateUserDTO } from '../../../dtos/UpdateUserDTO';
 import { UpdateUserUseCase } from '../../../useCases/UpdateUserUseCase';
 import { DeleteUserUseCase } from '../../../useCases/DeleteUserUseCase';
+
+import { container } from '@/shared/container/providers/transaction-manager/ContainerResolveTransaction';
 
 export class UsersController {
   async create(request: Request, response: Response) {

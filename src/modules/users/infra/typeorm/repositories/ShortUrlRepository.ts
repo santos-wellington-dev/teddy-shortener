@@ -1,8 +1,5 @@
 import { injectable } from 'tsyringe';
 
-import { AppDataSource } from '@/shared/infra/typeorm';
-import { AbstractTransactionRepository } from '@/shared/container/providers/transaction-manager/AbstractTransactionRepository';
-import { TransactionManager } from '@/shared/container/providers/transaction-manager/TransactionManager';
 import {
   IShortUrlRepository,
   ShortUrlSaveInput,
@@ -11,6 +8,10 @@ import {
   ShortUrlWithAccessCount,
 } from '../../../repositories/IShortUrlRepository';
 import { ShortUrl } from '../entities/ShortUrl';
+
+import { AppDataSource } from '@/shared/infra/typeorm';
+import { AbstractTransactionRepository } from '@/shared/container/providers/transaction-manager/AbstractTransactionRepository';
+import { TransactionManager } from '@/shared/container/providers/transaction-manager/TransactionManager';
 
 @injectable()
 export class ShortUrlRepository

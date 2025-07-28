@@ -1,9 +1,10 @@
+import { container } from 'tsyringe';
+
 import { DeleteUserUseCase } from '@/modules/users/useCases/DeleteUserUseCase';
 import { IUserRepository } from '@/modules/users/repositories/IUserRepository';
 import { User } from '@/modules/users/infra/typeorm/entities/User';
 import { GetUserByIdUseCase } from '@/modules/users/useCases/GetUserByIdUseCase';
 import NotFound from '@/shared/errors/notFound';
-import { container } from 'tsyringe';
 
 jest.mock('tsyringe', () => ({
   ...jest.requireActual('tsyringe'),

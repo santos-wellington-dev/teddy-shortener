@@ -1,6 +1,5 @@
 import { Request, Response } from 'express';
 
-import { container } from '@/shared/container/providers/transaction-manager/ContainerResolveTransaction';
 import { CreateShortUrlUseCase } from '../../../useCases/CreateShortUrlUseCase';
 import { CreateShortUrlDTO } from '../../../dtos/CreateShortUrlDTO';
 import { GetAllShortUrlsByUserUseCase } from '../../../useCases/GetAllShortUrlsByUserUseCase';
@@ -11,6 +10,8 @@ import { DeleteShortUrlUseCase } from '../../../useCases/DeleteShortUrlUseCase';
 import { DeleteShortUrlDTO } from '../../../dtos/DeleteShortUrlDTO';
 import { RegisterUrlAccessDTO } from '../../../dtos/RegisterUrlAccessDTO';
 import { RegisterUrlAccessUseCase } from '../../../useCases/RegisterUrlAccessUseCase';
+
+import { container } from '@/shared/container/providers/transaction-manager/ContainerResolveTransaction';
 
 export class ShortUrlController {
   async create(request: Request, response: Response) {

@@ -1,9 +1,9 @@
 import { AbstractEntityHelperColumns } from '../../../shared/infra/typeorm/entities/AbstractEntity';
 import { User } from '../infra/typeorm/entities/User';
-
-import { StrictOmit } from '@/shared/util/types/StrictOmitType';
 import { IPageRequest } from '../../../shared/dtos/IPageRequest';
 import { IPageResponse } from '../../../shared/dtos/IPageResponse';
+
+import { StrictOmit } from '@/shared/util/types/StrictOmitType';
 
 export type UserSaveInput = StrictOmit<
   User,

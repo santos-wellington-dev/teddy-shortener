@@ -1,7 +1,8 @@
 import { Column, Entity, OneToMany } from 'typeorm';
 
-import { AbstractEntity } from '@/shared/infra/typeorm/entities/AbstractEntity';
 import { ShortUrl } from './ShortUrl';
+
+import { AbstractEntity } from '@/shared/infra/typeorm/entities/AbstractEntity';
 
 @Entity('users')
 export class User extends AbstractEntity {

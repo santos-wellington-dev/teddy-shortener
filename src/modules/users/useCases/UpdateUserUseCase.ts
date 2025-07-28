@@ -2,6 +2,7 @@ import { container, inject, injectable } from 'tsyringe';
 
 import { IUserRepository } from '../repositories/IUserRepository';
 import { UpdateUser } from '../dtos/UpdateUserDTO';
+
 import { GetUserByIdUseCase } from './GetUserByIdUseCase';
 
 @injectable()
