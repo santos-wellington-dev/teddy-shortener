@@ -1,14 +1,14 @@
 import { z } from 'zod';
 
-type Error = Parameters<z.ZodErrorMap>['0'];
-type Ctx = Parameters<z.ZodErrorMap>['1'];
+type Error = z.ZodIssueOptionalMessage;
+type Ctx = { defaultError: string };
 type Field = string | number | undefined;
 
 export class ZodErrorMap {
-  public errorMap(error: Error, ctx: Ctx) {
+  public errorMap(error: Error, ctx: Ctx): { message: string } {
     const { code, path } = error;
 
-    const currentField = path.at(-1);
+    const currentField = path[path.length - 1];
 
     const filteredPath = error.path.filter((field) => field === currentField);
     const hasToIgnoreField = filteredPath.length > 1;
@@ -39,7 +39,7 @@ export class ZodErrorMap {
     error: z.ZodInvalidTypeIssue,
     ctx: Ctx,
     field: Field,
-  ) {
+  ): { message: string } {
     const { received, expected } = error;
 
     if (received === 'undefined') {
@@ -64,7 +64,7 @@ export class ZodErrorMap {
     error: z.ZodTooSmallIssue,
     ctx: Ctx,
     field: Field,
-  ) {
+  ): { message: string } {
     const { type, minimum } = error;
 
     switch (type) {
@@ -91,7 +91,11 @@ export class ZodErrorMap {
     return { message: ctx.defaultError };
   }
 
-  private handleTooBigError(error: z.ZodTooBigIssue, ctx: Ctx, field: Field) {
+  private handleTooBigError(
+    error: z.ZodTooBigIssue,
+    ctx: Ctx,
+    field: Field,
+  ): { message: string } {
     const { type, maximum } = error;
 
     switch (type) {
@@ -122,7 +126,7 @@ export class ZodErrorMap {
     error: z.ZodInvalidStringIssue,
     ctx: Ctx,
     field: Field,
-  ) {
+  ): { message: string } {
     const { validation } = error;
     switch (validation) {
       case 'email':
