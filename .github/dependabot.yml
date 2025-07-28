@@ -1,0 +1,32 @@
+version: 2
+updates:
+  # Enable version updates for npm
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+    open-pull-requests-limit: 10
+    reviewers:
+      - "your-username"
+    assignees:
+      - "your-username"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    labels:
+      - "dependencies"
+      - "npm"
+    ignore:
+      # Ignore updates for packages that are not critical
+      - dependency-name: "@types/*"
+      - dependency-name: "eslint*"
+      - dependency-name: "prettier"
+      - dependency-name: "jest*"
+      - dependency-name: "ts-*"
+      - dependency-name: "@babel/*"
+      - dependency-name: "husky"
+      - dependency-name: "lint-staged"
+      - dependency-name: "commitlint*"
+      - dependency-name: "git-commit-msg-linter" 
