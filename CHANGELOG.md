@@ -60,4 +60,19 @@
 
 **✅ PRONTO PARA USO!**
 
-Todos os problemas foram corrigidos e o sistema está funcionando localmente. O próximo passo é fazer push para o GitHub e verificar a execução dos workflows. 
+Todos os problemas foram corrigidos e o sistema está funcionando localmente. O próximo passo é fazer push para o GitHub e verificar a execução dos workflows.
+
+## 🔧 **Correção Adicional - Variáveis de Ambiente**
+
+### **Problema Identificado:**
+- ❌ Erro "Invalid environment variables" no job `e2e-tests`
+- ❌ Variáveis de ambiente obrigatórias não definidas no CI
+
+### **Solução Aplicada:**
+- ✅ Adicionadas todas as variáveis de ambiente necessárias nos workflows
+- ✅ Variáveis incluídas: `SERVICE_NAME`, `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`, `SERVER_HOST`, `SERVER_PORT`, `APP_SECRET`, `SEEDS_ADMIN_NAME`, `SEEDS_ADMIN_EMAIL`, `SEEDS_ADMIN_PASSWORD`
+- ✅ Configuração aplicada nos jobs: `e2e-tests` e `build-and-test`
+
+### **Resultado:**
+- ✅ Build do projeto agora deve funcionar corretamente
+- ✅ Testes E2E devem executar sem erros de variáveis de ambiente 

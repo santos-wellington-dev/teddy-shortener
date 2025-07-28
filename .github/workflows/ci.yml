@@ -81,21 +81,75 @@ jobs:
       
     - name: Build project
       run: npm run build
-      
+      env:
+        NODE_ENV: test
+        SERVICE_NAME: teddy-shortener-api-test
+        DB_HOST: localhost
+        DB_PORT: 5432
+        DB_USER: postgres
+        DB_PASS: postgres
+        DB_NAME: teddy_shortener_test
+        DATABASE_URL: postgresql://postgres:postgres@localhost:5432/teddy_shortener_test
+        SERVER_HOST: http://localhost:3000
+        SERVER_PORT: 3000
+        APP_SECRET: test-app-secret
+        SEEDS_ADMIN_NAME: Admin Test
+        SEEDS_ADMIN_EMAIL: admin@test.com
+        SEEDS_ADMIN_PASSWORD: Admin123!
+        
     - name: Run database migrations
       run: npm run migration:run
       env:
+        NODE_ENV: test
+        SERVICE_NAME: teddy-shortener-api-test
+        DB_HOST: localhost
+        DB_PORT: 5432
+        DB_USER: postgres
+        DB_PASS: postgres
+        DB_NAME: teddy_shortener_test
         DATABASE_URL: postgresql://postgres:postgres@localhost:5432/teddy_shortener_test
+        SERVER_HOST: http://localhost:3000
+        SERVER_PORT: 3000
+        APP_SECRET: test-app-secret
+        SEEDS_ADMIN_NAME: Admin Test
+        SEEDS_ADMIN_EMAIL: admin@test.com
+        SEEDS_ADMIN_PASSWORD: Admin123!
         
     - name: Run E2E tests
       run: npm run test:e2e
       env:
+        NODE_ENV: test
+        SERVICE_NAME: teddy-shortener-api-test
+        DB_HOST: localhost
+        DB_PORT: 5432
+        DB_USER: postgres
+        DB_PASS: postgres
+        DB_NAME: teddy_shortener_test
         DATABASE_URL: postgresql://postgres:postgres@localhost:5432/teddy_shortener_test
+        SERVER_HOST: http://localhost:3000
+        SERVER_PORT: 3000
+        APP_SECRET: test-app-secret
+        SEEDS_ADMIN_NAME: Admin Test
+        SEEDS_ADMIN_EMAIL: admin@test.com
+        SEEDS_ADMIN_PASSWORD: Admin123!
         
     - name: Run E2E tests with coverage
       run: npm run test:e2e-coverage
       env:
+        NODE_ENV: test
+        SERVICE_NAME: teddy-shortener-api-test
+        DB_HOST: localhost
+        DB_PORT: 5432
+        DB_USER: postgres
+        DB_PASS: postgres
+        DB_NAME: teddy_shortener_test
         DATABASE_URL: postgresql://postgres:postgres@localhost:5432/teddy_shortener_test
+        SERVER_HOST: http://localhost:3000
+        SERVER_PORT: 3000
+        APP_SECRET: test-app-secret
+        SEEDS_ADMIN_NAME: Admin Test
+        SEEDS_ADMIN_EMAIL: admin@test.com
+        SEEDS_ADMIN_PASSWORD: Admin123!
         
     - name: Upload E2E test coverage to Codecov
       uses: codecov/codecov-action@v4
@@ -144,13 +198,41 @@ jobs:
       
     - name: Build project
       run: npm run build
-      
+      env:
+        NODE_ENV: test
+        SERVICE_NAME: teddy-shortener-api-test
+        DB_HOST: localhost
+        DB_PORT: 5432
+        DB_USER: postgres
+        DB_PASS: postgres
+        DB_NAME: teddy_shortener_test
+        DATABASE_URL: postgresql://postgres:postgres@localhost:5432/teddy_shortener_test
+        SERVER_HOST: http://localhost:3000
+        SERVER_PORT: 3000
+        APP_SECRET: test-app-secret
+        SEEDS_ADMIN_NAME: Admin Test
+        SEEDS_ADMIN_EMAIL: admin@test.com
+        SEEDS_ADMIN_PASSWORD: Admin123!
+        
     - name: Run all tests
       run: |
         npm run test:unit-coverage
         npm run test:e2e-coverage
       env:
+        NODE_ENV: test
+        SERVICE_NAME: teddy-shortener-api-test
+        DB_HOST: localhost
+        DB_PORT: 5432
+        DB_USER: postgres
+        DB_PASS: postgres
+        DB_NAME: teddy_shortener_test
         DATABASE_URL: postgresql://postgres:postgres@localhost:5432/teddy_shortener_test
+        SERVER_HOST: http://localhost:3000
+        SERVER_PORT: 3000
+        APP_SECRET: test-app-secret
+        SEEDS_ADMIN_NAME: Admin Test
+        SEEDS_ADMIN_EMAIL: admin@test.com
+        SEEDS_ADMIN_PASSWORD: Admin123!
         
     - name: Upload combined coverage to Codecov
       uses: codecov/codecov-action@v4

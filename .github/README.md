@@ -40,10 +40,23 @@ Este diretório contém os workflows do GitHub Actions para automação de CI/CD
 
 ### Variáveis de Ambiente Necessárias
 
-Para os testes E2E, o workflow usa as seguintes variáveis:
+Para os testes E2E e build, o workflow usa as seguintes variáveis:
 
 ```bash
+NODE_ENV=test
+SERVICE_NAME=teddy-shortener-api-test
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=postgres
+DB_PASS=postgres
+DB_NAME=teddy_shortener_test
 DATABASE_URL=postgresql://postgres:postgres@localhost:5432/teddy_shortener_test
+SERVER_HOST=http://localhost:3000
+SERVER_PORT=3000
+APP_SECRET=test-app-secret
+SEEDS_ADMIN_NAME=Admin Test
+SEEDS_ADMIN_EMAIL=admin@test.com
+SEEDS_ADMIN_PASSWORD=Admin123!
 ```
 
 ### Configuração do Codecov
