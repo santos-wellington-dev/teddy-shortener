@@ -89,7 +89,7 @@ DATABASE_URL=postgresql://postgres:sua_senha@localhost:5432/teddy_shortener
 
 # Servidor
 SERVER_HOST=http://localhost
-SERVER_PORT=5555
+PORT=5555
 
 # Segurança
 APP_SECRET=sua_chave_secreta_muito_segura

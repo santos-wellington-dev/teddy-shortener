@@ -11,9 +11,9 @@ services:
       - ./package-lock.json:/usr/src/app/package-lock.json
     container_name: 'api-${COMPOSE_PROJECT_NAME}'
     expose:
-      - '${SERVER_PORT}'
+      - '${PORT}'
     ports:
-      - '${SERVER_PORT}:5555'
+      - '${PORT}:5555'
     env_file:
       - ./.env
     environment:
