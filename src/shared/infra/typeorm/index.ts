@@ -6,7 +6,7 @@ import { logger } from '../../container/providers/logger';
 import { environment } from '../../container/providers/environment/env';
 
 const jsEnvs = ['homolog', 'production'];
-const prefixFolder = jsEnvs.includes(environment.NODE_ENV) ? 'dist' : 'src';
+const prefixFolder = jsEnvs.includes(environment.NODE_ENV) ? 'build' : 'src';
 
 const entitiesFolder = `${prefixFolder}/**/entities/**/*{.ts,.js}`;
 const migrationsFolder = `${prefixFolder}/shared/infra/typeorm/migrations/**/*{.ts,.js}`;
