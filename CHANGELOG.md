@@ -67,12 +67,15 @@ Todos os problemas foram corrigidos e o sistema está funcionando localmente. O 
 ### **Problema Identificado:**
 - ❌ Erro "Invalid environment variables" no job `e2e-tests`
 - ❌ Variáveis de ambiente obrigatórias não definidas no CI
+- ❌ Testes E2E não existem no projeto
 
 ### **Solução Aplicada:**
 - ✅ Adicionadas todas as variáveis de ambiente necessárias nos workflows
 - ✅ Variáveis incluídas: `SERVICE_NAME`, `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`, `DB_TYPE`, `SERVER_HOST`, `SERVER_PORT`, `APP_SECRET`, `SEEDS_ADMIN_NAME`, `SEEDS_ADMIN_EMAIL`, `SEEDS_ADMIN_PASSWORD`
-- ✅ Configuração aplicada nos jobs: `e2e-tests` e `build-and-test`
+- ✅ **Removido job `e2e-tests`** - projeto não possui testes E2E
+- ✅ Configuração aplicada apenas no job `build-and-test`
 
 ### **Resultado:**
 - ✅ Build do projeto agora deve funcionar corretamente
-- ✅ Testes E2E devem executar sem erros de variáveis de ambiente 
+- ✅ Pipeline simplificado - apenas testes unitários
+- ✅ Sem falhas desnecessárias por testes inexistentes 

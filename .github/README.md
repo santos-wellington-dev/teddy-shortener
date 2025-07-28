@@ -10,7 +10,6 @@ Este diretório contém os workflows do GitHub Actions para automação de CI/CD
 
 **Jobs:**
 - **lint-and-test**: Executa lint, type checking e testes unitários em múltiplas versões do Node.js
-- **e2e-tests**: Executa testes end-to-end com banco PostgreSQL
 - **security-audit**: Executa auditoria de segurança das dependências
 - **build-and-test**: Job final que executa apenas em push para main
 
@@ -18,7 +17,6 @@ Este diretório contém os workflows do GitHub Actions para automação de CI/CD
 - ✅ ESLint para linting
 - ✅ TypeScript type checking
 - ✅ Testes unitários com cobertura
-- ✅ Testes E2E com banco PostgreSQL
 - ✅ Auditoria de segurança
 - ✅ Upload de cobertura para Codecov
 - ✅ Cache de dependências npm
@@ -40,7 +38,7 @@ Este diretório contém os workflows do GitHub Actions para automação de CI/CD
 
 ### Variáveis de Ambiente Necessárias
 
-Para os testes E2E e build, o workflow usa as seguintes variáveis:
+Para o build e testes unitários, o workflow usa as seguintes variáveis:
 
 ```bash
 NODE_ENV=test
