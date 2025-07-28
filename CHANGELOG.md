@@ -70,7 +70,7 @@ Todos os problemas foram corrigidos e o sistema está funcionando localmente. O 
 
 ### **Solução Aplicada:**
 - ✅ Adicionadas todas as variáveis de ambiente necessárias nos workflows
-- ✅ Variáveis incluídas: `SERVICE_NAME`, `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`, `SERVER_HOST`, `SERVER_PORT`, `APP_SECRET`, `SEEDS_ADMIN_NAME`, `SEEDS_ADMIN_EMAIL`, `SEEDS_ADMIN_PASSWORD`
+- ✅ Variáveis incluídas: `SERVICE_NAME`, `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`, `DB_TYPE`, `SERVER_HOST`, `SERVER_PORT`, `APP_SECRET`, `SEEDS_ADMIN_NAME`, `SEEDS_ADMIN_EMAIL`, `SEEDS_ADMIN_PASSWORD`
 - ✅ Configuração aplicada nos jobs: `e2e-tests` e `build-and-test`
 
 ### **Resultado:**

@@ -50,6 +50,7 @@ DB_PORT=5432
 DB_USER=postgres
 DB_PASS=postgres
 DB_NAME=teddy_shortener_test
+DB_TYPE=postgres
 DATABASE_URL=postgresql://postgres:postgres@localhost:5432/teddy_shortener_test
 SERVER_HOST=http://localhost:3000
 SERVER_PORT=3000
