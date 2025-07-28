@@ -8,7 +8,7 @@ export class ZodErrorMap {
   public errorMap(error: Error, ctx: Ctx) {
     const { code, path } = error;
 
-    const currentField = path.at(-1);
+    const currentField = path[path.length - 1];
 
     const filteredPath = error.path.filter((field) => field === currentField);
     const hasToIgnoreField = filteredPath.length > 1;
