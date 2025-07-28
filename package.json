@@ -27,7 +27,8 @@
     "test:e2e-verbose": "jest -c jest.e2e.config.ts $npm_config_path --runInBand -i --detectOpenHandles --forceExit --verbose",
     "swagger-autogen": "npm run ts-node-config swagger/swagger.ts",
     "seed": "ts-node -r tsconfig-paths/register ./node_modules/typeorm-extension/bin/cli.cjs seed:run -d ./src/shared/infra/typeorm/index.ts",
-    "seed:prod": "ts-node -r tsconfig-paths/register ./node_modules/typeorm-extension/bin/cli.cjs seed:run -d ./build/shared/infra/typeorm/index.js"
+    "seed:prod": "ts-node -r tsconfig-paths/register ./node_modules/typeorm-extension/bin/cli.cjs seed:run -d ./build/shared/infra/typeorm/index.js",
+    "prepare": "husky"
   },
   "license": "ISC",
   "dependencies": {
@@ -62,6 +63,8 @@
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
     "@babel/preset-env": "^7.27.2",
     "@babel/preset-typescript": "^7.27.1",
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.3",
     "@types/jest": "^30.0.0",
@@ -74,7 +77,7 @@
     "@typescript-eslint/eslint-plugin": "^8.34.0",
     "babel-plugin-module-resolver": "^5.0.2",
     "babel-plugin-transform-typescript-metadata": "^0.3.2",
-    "eslint": "^9.28.0",
+    "eslint": "^8.57.1",
     "eslint-config-prettier": "^10.1.5",
     "eslint-plugin-import": "^2.31.0",
     "eslint-plugin-node": "^11.1.0",
