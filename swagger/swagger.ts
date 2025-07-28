@@ -1,4 +1,5 @@
 import swaggerAutogen from 'swagger-autogen';
+
 import 'dotenv/config';
 import { environment } from '../src/shared/container/providers/environment/env';
 const outputFile = './swagger/swagger_output.json';
@@ -12,7 +13,7 @@ const doc = {
   },
   servers: [
     {
-      url: `${environment.SERVER_HOST}:${environment.SERVER_PORT}`,
+      url: `${environment.PORT}:${environment.PORT}`,
     },
   ],
   schemes: ['http', 'https'],
