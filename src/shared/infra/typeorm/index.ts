@@ -23,6 +23,7 @@ export const options: DataSourceOptions & SeederOptions = {
   entities: [entitiesFolder],
   migrations: [migrationsFolder],
   seeds: [seedsFolder],
+  ssl: { rejectUnauthorized: false },
 };
 
 export const AppDataSource = new DataSource(options);
