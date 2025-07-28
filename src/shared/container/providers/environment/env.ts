@@ -10,7 +10,7 @@ const environmentSchema = z.object({
   DB_NAME: z.string(),
   DATABASE_URL: z.string(),
   SERVER_HOST: z.string(),
-  PORT: z.coerce.number(),
+  PORT: z.coerce.number().default(5555),
   APP_SECRET: z.string(),
   SEEDS_ADMIN_NAME: z.string(),
   SEEDS_ADMIN_EMAIL: z.string().email(),
