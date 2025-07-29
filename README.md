@@ -108,6 +108,25 @@ curl http://localhost:5555
 A documentação completa da API está disponível através do Swagger em:
 **http://localhost:5555/api-docs**
 
+## 🎥 Vídeo Tutorial
+
+📹 **Como executar o projeto**: [Link do vídeo tutorial será adicionado aqui]
+
+## 📋 Collections do Postman
+
+Para facilitar os testes da API, você pode baixar as collections do Postman:
+
+- **Collection**: [TeddyShortener.postman_collection.json](./TeddyShortener.postman_collection.json)
+- **Environment**: [Dev.postman_environment.json](./Dev.postman_environment.json)
+
+### Como usar as collections:
+
+1. **Baixe os arquivos** clicando nos links acima
+2. **Importe a collection** no Postman
+3. **Importe o environment** no Postman
+4. **Selecione o environment** "Dev" na interface do Postman
+5. **Execute as requisições** para testar a API
+
 ### Principais Endpoints
 
 #### Autenticação
