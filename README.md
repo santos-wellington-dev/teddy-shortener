@@ -103,6 +103,18 @@ O sistema estará disponível em:
 curl http://localhost:5555
 ```
 
+## 🐳 Build e Execução com Docker
+
+### Build da imagem
+```bash
+docker build -t teddy-api-img .
+```
+
+### Executar container
+```bash
+docker run --name teddy-api -p 5555:5555 teddy-api-img
+```
+
 ## 📚 Documentação da API
 
 A documentação completa da API está disponível através do Swagger em:
