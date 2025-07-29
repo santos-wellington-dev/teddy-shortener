@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import 'dotenv/config';
 
 const environmentSchema = z.object({
   NODE_ENV: z.string().default('development'),
@@ -15,6 +16,12 @@ const environmentSchema = z.object({
   SEEDS_ADMIN_NAME: z.string(),
   SEEDS_ADMIN_EMAIL: z.string().email(),
   SEEDS_ADMIN_PASSWORD: z.string(),
+  APM_SERVICE_URL: z.string().optional(),
+  APM_ELASTIC_TOKEN: z.string().optional(),
+  APM_SERVICE_ENVIRONMENT: z.string().optional(),
+  APM_SERVICE_VERIFY_SERVER: z.string().optional(),
+  APM_SERVICE_SERVER_CA_CERT_FILE: z.string().optional(),
+  APM_ACTIVE: z.string().optional(),
 });
 
 export const environment = (() => {
