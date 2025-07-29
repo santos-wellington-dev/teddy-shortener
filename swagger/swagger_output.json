@@ -558,25 +558,6 @@
         ],
         "summary": "Realiza o login de um usuário",
         "description": "",
-        "parameters": [
-          {
-            "name": "body",
-            "in": "body",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "email": {
-                  "type": "string",
-                  "example": "well2@teste.com"
-                },
-                "password": {
-                  "type": "string",
-                  "example": "123123@Abcde"
-                }
-              }
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -642,6 +623,30 @@
                     "name": "main"
                   }
                 }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "example": "well2@teste.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "123123@Abcde"
+                  }
+                },
+                "required": [
+                  "email",
+                  "password"
+                ]
               }
             }
           }
@@ -1202,7 +1207,7 @@
         "type": "http",
         "scheme": "bearer",
         "bearerFormat": "JWT",
-        "description": "Digite Bearer + espaço + token JWT"
+        "description": "Coloque o token JWT no campo abaixo"
       }
     }
   }

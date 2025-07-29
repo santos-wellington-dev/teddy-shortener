@@ -13,7 +13,7 @@ const doc = {
   },
   servers: [
     {
-      url: `${environment.PORT}:${environment.PORT}`,
+      url: `${environment.SERVER_HOST}:${environment.PORT}`,
     },
   ],
   schemes: ['http', 'https'],
@@ -23,7 +23,7 @@ const doc = {
         type: 'http',
         scheme: 'bearer',
         bearerFormat: 'JWT',
-        description: 'Digite Bearer + espaço + token JWT',
+        description: 'Coloque o token JWT no campo abaixo',
       },
     },
   },

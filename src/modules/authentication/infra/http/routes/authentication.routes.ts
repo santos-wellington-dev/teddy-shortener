@@ -12,11 +12,25 @@ AuthenticationRouter.post(
   asyncHandler(authenticationController.login),
   /*  #swagger.tags = ['Authentication']
       #swagger.summary = 'Realiza o login de um usuário'
-      #swagger.parameters['body'] = {
-        in: 'body',
-        schema: {
-          "email": "well2@teste.com",
-          "password": "123123@Abcde"
+      #swagger.requestBody = {
+        required: true,
+        content: {
+          'application/json': {
+            schema: {
+              type: 'object',
+              properties: {
+                email: {
+                  type: 'string',
+                  example: 'well2@teste.com'
+                },
+                password: {
+                  type: 'string',
+                  example: '123123@Abcde'
+                }
+              },
+              required: ['email', 'password']
+            }
+          }
         }
       }
       #swagger.responses[200] = {
