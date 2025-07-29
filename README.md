@@ -1,363 +1,243 @@
 # Teddy Shortener API
 
-API para encurtamento de URLs desenvolvida em Node.js com TypeScript, seguindo os princípios da Clean Architecture.
+Sistema de encurtamento de URLs desenvolvido em Node.js com TypeScript, seguindo os princípios da Clean Architecture.
 
-## 📋 Índice
+## 🚀 Funcionalidades
 
-- [Sobre o Projeto](#sobre-o-projeto)
-- [Tecnologias Utilizadas](#tecnologias-utilizadas)
-- [Pré-requisitos](#pré-requisitos)
-- [Instalação e Configuração](#instalação-e-configuração)
-- [Executando o Projeto](#executando-o-projeto)
-- [Scripts Disponíveis](#scripts-disponíveis)
-- [Estrutura do Projeto](#estrutura-do-projeto)
-- [API Documentation](#api-documentation)
-- [Testes](#testes)
-- [Deploy](#deploy)
-- [Escalabilidade Horizontal](#escalabilidade-horizontal)
-- [Contribuição](#contribuição)
+### Autenticação e Usuários
+- **Cadastro de usuários** com validação de dados
+- **Login com JWT** retornando Bearer Token
+- **Atualização de senha** para usuários autenticados
+- **CRUD completo de usuários** (criar, listar, atualizar, deletar)
+- **Soft delete** para preservação de dados
 
-## 🚀 Sobre o Projeto
+### Encurtamento de URLs
+- **Encurtamento de URLs** para máximo de 6 caracteres
+- **Acesso público** - qualquer pessoa pode encurtar URLs
+- **Associação com usuário** quando autenticado
+- **Redirecionamento** para URL original com contabilização de cliques
+- **Gestão de URLs** para usuários autenticados:
+  - Listagem com contadores de acesso
+  - Edição do endereço de destino
+  - Exclusão lógica (soft delete)
 
-O Teddy Shortener é uma API RESTful para encurtamento de URLs que permite:
-- Criar URLs encurtadas com códigos únicos
-- Gerenciar usuários e autenticação
-- Rastrear acessos às URLs encurtadas
-- Documentação automática da API
+### Observabilidade
+- **Logs estruturados** com Winston
+- **APM (Application Performance Monitoring)** com Elastic APM
+- **Métricas de performance** e rastreamento de requisições
+- **Integração com Elasticsearch** para análise de logs
 
-## 🛠 Tecnologias Utilizadas
+### Qualidade de Código
+- **Testes unitários** e E2E com Jest
+- **Validação de dados** com Zod
+- **Linting** com ESLint e Prettier
+- **Hooks de pre-commit** com Husky
+- **Validação de commits** com Commitlint
 
-### Backend
-- **Node.js 24.2.0** - Runtime JavaScript
-- **TypeScript** - Linguagem de programação tipada
-- **Express.js** - Framework web
-- **TypeORM** - ORM para banco de dados
-- **PostgreSQL** - Banco de dados relacional
-- **JWT** - Autenticação e autorização
-- **Zod** - Validação de dados
-- **Winston** - Sistema de logs
+## 🛠️ Tecnologias
 
-### Ferramentas de Desenvolvimento
-- **ESLint** - Linter para padronização de código
-- **Prettier** - Formatador de código
-- **Husky** - Git hooks
-- **Commitlint** - Validação de mensagens de commit
-- **Jest** - Framework de testes
-- **Swagger** - Documentação da API
+- **Node.js** 24.2.0
+- **TypeScript** 5.8.3
+- **Express** 5.1.0
+- **TypeORM** 0.3.24
+- **PostgreSQL** (banco de dados)
+- **JWT** para autenticação
+- **Winston** para logs
+- **Elastic APM** para monitoramento
+- **Jest** para testes
+- **Docker** e **Docker Compose**
+- **Swagger** para documentação da API
 
-### DevOps
-- **Docker** - Containerização
-- **Docker Compose** - Orquestração de containers
-- **GitHub Actions** - CI/CD
-- **Codecov** - Cobertura de testes
+## 📋 Pré-requisitos
 
-## ⚙️ Pré-requisitos
+- Docker e Docker Compose
+- Node.js 24.2.0 (para desenvolvimento local)
 
-- Node.js 24.2.0 ou superior
-- PostgreSQL 12 ou superior
-- Docker e Docker Compose (opcional)
-- Git
-
-## 🔧 Instalação e Configuração
+## 🚀 Como executar
 
 ### 1. Clone o repositório
 ```bash
-git clone <repository-url>
+git clone <url-do-repositorio>
 cd teddy-shortener
 ```
 
-### 2. Instale as dependências
-```bash
-npm install
-```
-
-### 3. Configure as variáveis de ambiente
+### 2. Configure as variáveis de ambiente
 Crie um arquivo `.env` na raiz do projeto:
 
 ```env
-# Ambiente
+# Configurações do Servidor
 NODE_ENV=development
 SERVICE_NAME=teddy-shortener-api
+SERVER_HOST=localhost
+PORT=5555
+APP_SECRET=sua-chave-secreta-aqui
 
-# Banco de Dados
-DB_HOST=localhost
+# Configurações do Banco de Dados
+DB_HOST=db
 DB_PORT=5432
 DB_USER=postgres
-DB_PASS=sua_senha
+DB_PASS=sua-senha-aqui
 DB_NAME=teddy_shortener
-DATABASE_URL=postgresql://postgres:sua_senha@localhost:5432/teddy_shortener
+DATABASE_URL=postgresql://postgres:sua-senha-aqui@db:5432/teddy_shortener
 
-# Servidor
-SERVER_HOST=http://localhost
-PORT=5555
-
-# Segurança
-APP_SECRET=sua_chave_secreta_muito_segura
-
-# Seeds
+# Configurações de Seeds
 SEEDS_ADMIN_NAME=Admin
 SEEDS_ADMIN_EMAIL=admin@teddy.com
-SEEDS_ADMIN_PASSWORD=Admin123!
+SEEDS_ADMIN_PASSWORD=admin123@Abcde
+
+# Configurações do APM (opcional)
+APM_SERVICE_URL=http://apm-server:8200
+APM_ACTIVE=true
+APM_SERVICE_ENVIRONMENT=development
 ```
 
-### 4. Configure o banco de dados
+### 3. Execute com Docker Compose
 ```bash
-# Execute as migrations
-npm run migration:run
-
-# Execute os seeds (opcional)
-npm run seed
-```
-
-## 🚀 Executando o Projeto
-
-### Desenvolvimento Local
-
-```bash
-# Instalar dependências
-npm install
-
-# Executar migrations
-npm run migration:run
-
-# Executar seeds
-npm run seed
-
-# Iniciar em modo desenvolvimento
-npm run dev
-```
-
-### Com Docker
-
-```bash
-# Construir e executar com Docker Compose
-docker-compose up --build
-
-# Executar em background
 docker-compose up -d
 ```
 
-### Produção
+O sistema estará disponível em:
+- **API**: http://localhost:5555
+- **Documentação Swagger**: http://localhost:5555/api-docs
+- **Elasticsearch**: http://localhost:9200
+- **Kibana**: http://localhost:5601
+- **APM Server**: http://localhost:8200
 
+### 4. Verifique se está funcionando
 ```bash
-# Build do projeto
-npm run build
-
-# Iniciar em produção
-npm start
+curl http://localhost:5555
 ```
 
-## 📜 Scripts Disponíveis
+## 📚 Documentação da API
 
-### Desenvolvimento
-```bash
-npm run dev                    # Inicia o servidor em modo desenvolvimento
-npm run build                  # Compila o projeto para produção
-npm run start                  # Inicia o servidor em produção
-npm run production:start       # Inicia em produção com migrations e seeds
-```
+A documentação completa da API está disponível através do Swagger em:
+**http://localhost:5555/api-docs**
 
-### Banco de Dados
-```bash
-npm run migration:run          # Executa as migrations
-npm run migration:revert       # Reverte a última migration
-npm run migration:add-lin      # Gera nova migration (Linux/Mac)
-npm run migration:add-win      # Gera nova migration (Windows)
-npm run seed                   # Executa os seeds
-npm run seed:prod             # Executa seeds em produção
-```
-
-### Testes
-```bash
-npm run test:unit             # Executa testes unitários
-npm run test:unit-coverage    # Executa testes com cobertura
-npm run test:unit-watch       # Executa testes em modo watch
-```
-
-### Qualidade de Código
-```bash
-npm run eslint:check          # Verifica problemas de linting
-npm run eslint:fix            # Corrige problemas de linting automaticamente
-npm run swagger-autogen       # Gera documentação Swagger
-```
-
-## 📁 Estrutura do Projeto
-
-```
-src/
-├── modules/                   # Módulos da aplicação
-│   ├── authentication/        # Autenticação e autorização
-│   └── users/                # Gerenciamento de usuários e URLs
-├── shared/                    # Código compartilhado
-│   ├── container/            # Injeção de dependência
-│   ├── dtos/                 # Data Transfer Objects
-│   ├── errors/               # Tratamento de erros
-│   ├── infra/                # Infraestrutura (HTTP, TypeORM)
-│   └── util/                 # Utilitários
-└── __tests__/                # Testes
-    └── unit/                 # Testes unitários
-```
-
-## 📚 API Documentation
-
-A documentação da API está disponível em:
-- **Swagger UI**: `http://localhost:5555/api-docs`
-- **Swagger JSON**: `http://localhost:5555/swagger/swagger_output.json`
-
-### Endpoints Principais
+### Principais Endpoints
 
 #### Autenticação
 - `POST /auth/login` - Login de usuário
-- `POST /auth/update-password` - Atualizar senha
+- `PATCH /auth/update-password` - Atualizar senha (autenticado)
 
 #### Usuários
-- `POST /users` - Criar usuário
-- `GET /users` - Listar usuários
-- `GET /users/:id` - Buscar usuário por ID
-- `PUT /users/:id` - Atualizar usuário
-- `DELETE /users/:id` - Deletar usuário
+- `POST /user` - Criar usuário
+- `GET /user/:id` - Obter usuário por ID
+- `GET /user` - Listar usuários (com paginação e filtros)
+- `PUT /user/:id` - Atualizar usuário
+- `DELETE /user/:id` - Deletar usuário (soft delete)
 
 #### URLs Encurtadas
-- `POST /short-urls` - Criar URL encurtada
-- `GET /short-urls` - Listar URLs do usuário
-- `PUT /short-urls/:id` - Atualizar URL encurtada
-- `DELETE /short-urls/:id` - Deletar URL encurtada
-- `GET /:code` - Redirecionar para URL original
+- `POST /short-url` - Criar URL encurtada (público/autenticado)
+- `GET /short-url/my-urls` - Listar URLs do usuário (autenticado)
+- `PATCH /short-url/:id` - Atualizar URL encurtada (autenticado)
+- `DELETE /short-url/:id` - Deletar URL encurtada (autenticado)
+- `GET /short-url/:code` - Redirecionar para URL original (público)
 
-## 🧪 Testes
+## 🔧 Desenvolvimento Local
 
-### Executando Testes
+### Instalar dependências
+```bash
+npm install
+```
 
+### Executar migrations
+```bash
+npm run migration:run
+```
+
+### Executar seeds
+```bash
+npm run seed
+```
+
+### Executar em modo desenvolvimento
+```bash
+npm run dev
+```
+
+### Executar testes
 ```bash
 # Testes unitários
 npm run test:unit
 
-# Testes com cobertura
+# Testes E2E
+npm run test:e2e
+
+# Cobertura de testes
 npm run test:unit-coverage
 ```
 
-### Cobertura de Testes
+## 🐳 Estrutura do Docker Compose
 
-O projeto mantém uma cobertura mínima de 80% nos testes unitários.
+O projeto inclui os seguintes serviços:
 
-## 🚀 Deploy
+- **api**: Aplicação principal (Node.js)
+- **db**: Banco de dados PostgreSQL
+- **elasticsearch**: Motor de busca para logs
+- **apm-server**: Servidor APM para monitoramento
+- **kibana**: Interface web para visualização de logs
 
-### Docker
+## 📊 Monitoramento e Observabilidade
 
-```bash
-# Build da imagem
-docker build -t teddy-shortener .
+### Logs
+- Logs estruturados com Winston
+- Integração com Elasticsearch
+- Visualização através do Kibana
 
-# Executar container
-docker run -p 5555:5555 teddy-shortener
+### APM (Application Performance Monitoring)
+- Monitoramento de performance em tempo real
+- Rastreamento de requisições
+- Métricas de banco de dados
+- Alertas automáticos
+
+### Como configurar APM externo
+
+Para usar serviços como Elastic Cloud, Datadog, New Relic, etc:
+
+1. Configure as variáveis de ambiente:
+```env
+APM_SERVICE_URL=https://seu-apm.externo.com
+APM_ELASTIC_TOKEN=seu-token-aqui
+APM_SERVICE_ENVIRONMENT=production
+APM_ACTIVE=true
 ```
 
-### Docker Compose
-
-```bash
-# Executar todos os serviços
-docker-compose up -d
-
-# Parar serviços
-docker-compose down
+2. Desabilite os serviços locais no docker-compose.yaml:
+```yaml
+# Comente ou remova as seções elasticsearch, apm-server, kibana
 ```
 
-## 📈 Escalabilidade Horizontal
+## 🔒 Segurança
 
-### Pontos de Melhoria para Escalabilidade
+- **Autenticação JWT** com tokens seguros
+- **Validação de dados** em todas as entradas
+- **Soft delete** para preservação de dados
+- **Sanitização** de inputs
+- **Rate limiting** (configurável)
 
-#### 1. **Banco de Dados**
-- [ ] Implementar **read replicas** para distribuir carga de leitura
-- [ ] Configurar **connection pooling** (PgBouncer)
-- [ ] Implementar **sharding** por usuário ou região
-- [ ] Adicionar **cache distribuído** (Redis) para URLs frequentemente acessadas
-- [ ] Implementar **migrations distribuídas** com controle de versão
+## 🧪 Testes
 
-#### 2. **Cache e Performance**
-- [ ] Implementar **Redis** para cache de URLs encurtadas
-- [ ] Adicionar **CDN** para distribuição global de conteúdo estático
-- [ ] Implementar **cache de sessões** distribuído
-- [ ] Otimizar **queries** com índices apropriados
-- [ ] Implementar **rate limiting** por IP/usuário
+O projeto possui cobertura de testes abrangente:
 
-#### 3. **Arquitetura de Microserviços**
-- [ ] Separar **serviço de autenticação** (Auth Service)
-- [ ] Criar **serviço de URL shortening** independente
-- [ ] Implementar **serviço de analytics** para métricas
-- [ ] Adicionar **API Gateway** para roteamento e load balancing
-- [ ] Implementar **service discovery** (Consul/Eureka)
+- **Testes unitários**: Para casos de uso e lógica de negócio
+- **Testes E2E**: Para fluxos completos da API
+- **Testes de integração**: Para repositórios e controllers
 
-#### 4. **Load Balancing e Alta Disponibilidade**
-- [ ] Implementar **load balancer** (Nginx/HAProxy)
-- [ ] Configurar **health checks** para todos os serviços
-- [ ] Implementar **circuit breaker** (Hystrix/Resilience4j)
-- [ ] Adicionar **auto-scaling** baseado em métricas
-- [ ] Implementar **blue-green deployment**
+## 📈 Melhorias para Escalabilidade Horizontal
 
-#### 5. **Monitoramento e Observabilidade**
-- [ ] Implementar **APM** (Application Performance Monitoring)
-- [ ] Adicionar **distributed tracing** (Jaeger/Zipkin)
-- [ ] Configurar **centralized logging** (ELK Stack)
-- [ ] Implementar **métricas customizadas** (Prometheus/Grafana)
-- [ ] Adicionar **alerting** para métricas críticas
+### Desafios Identificados
+1. **Geração de códigos únicos**: Implementar algoritmo distribuído
+2. **Cache de URLs**: Redis para URLs mais acessadas
+3. **Load balancing**: Distribuição de carga entre instâncias
+4. **Banco de dados**: Read replicas e sharding
+5. **Filas**: Processamento assíncrono de métricas
 
-#### 6. **Segurança e Compliance**
-- [ ] Implementar **WAF** (Web Application Firewall)
-- [ ] Adicionar **DDoS protection**
-- [ ] Implementar **API rate limiting** mais sofisticado
-- [ ] Adicionar **audit logging** para compliance
-- [ ] Implementar **data encryption** em repouso
-
-#### 7. **Infraestrutura como Código**
-- [ ] Migrar para **Kubernetes** para orquestração
-- [ ] Implementar **Terraform** para infraestrutura
-- [ ] Adicionar **Helm charts** para deployments
-- [ ] Implementar **GitOps** com ArgoCD/Flux
-- [ ] Configurar **multi-region deployment**
-
-#### 8. **CI/CD e Automação**
-- [ ] Implementar **multi-stage pipelines**
-- [ ] Adicionar **security scanning** (SAST/DAST)
-- [ ] Implementar **automated testing** em múltiplos ambientes
-- [ ] Adicionar **rollback automation**
-- [ ] Implementar **feature flags** para deployments seguros
-
-#### 9. **Performance e Otimização**
-- [ ] Implementar **database connection pooling**
-- [ ] Otimizar **N+1 queries** com eager loading
-- [ ] Adicionar **database indexing** estratégico
-- [ ] Implementar **pagination** em todas as listagens
-- [ ] Otimizar **JSON serialization/deserialization**
-
-#### 10. **Resiliência e Recuperação**
-- [ ] Implementar **retry mechanisms** com backoff exponencial
-- [ ] Adicionar **dead letter queues** para mensagens falhadas
-- [ ] Implementar **graceful shutdown** para todos os serviços
-- [ ] Configurar **backup automation** para banco de dados
-- [ ] Implementar **disaster recovery** procedures
-
-### Priorização de Implementação
-
-**Alta Prioridade (Implementar primeiro):**
-1. Redis para cache de URLs
-2. Connection pooling no banco de dados
-3. Load balancer com health checks
-4. Centralized logging
-5. Rate limiting aprimorado
-
-**Média Prioridade:**
-1. Read replicas do banco de dados
-2. APM e distributed tracing
-3. Auto-scaling
-4. WAF e DDoS protection
-5. Multi-region deployment
-
-**Baixa Prioridade (Longo prazo):**
-1. Migração para microserviços
-2. Kubernetes
-3. GitOps
-4. Feature flags
-5. Disaster recovery automation
+### Sugestões de Implementação
+- **Redis Cluster** para cache distribuído
+- **Kafka/RabbitMQ** para processamento de eventos
+- **CDN** para distribuição de conteúdo
+- **Microserviços** para separação de responsabilidades
+- **Kubernetes** para orquestração de containers
 
 ## 🤝 Contribuição
 
@@ -367,27 +247,15 @@ docker-compose down
 4. Push para a branch (`git push origin feature/AmazingFeature`)
 5. Abra um Pull Request
 
-### Padrões de Commit
+## 📝 Licença
 
-Este projeto segue o padrão [Conventional Commits](https://www.conventionalcommits.org/):
-
-- `feat:` novas funcionalidades
-- `fix:` correções de bugs
-- `docs:` documentação
-- `style:` formatação de código
-- `refactor:` refatoração de código
-- `test:` testes
-- `chore:` tarefas de manutenção
-
-## 📄 Licença
-
-Este projeto está sob a licença ISC. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+Este projeto está sob a licença ISC. Veja o arquivo `LICENSE` para mais detalhes.
 
 ## 📞 Suporte
 
-Para suporte, envie um email para [seu-email@exemplo.com] ou abra uma issue no GitHub.
+Para dúvidas ou suporte, entre em contato através dos issues do repositório.
 
 ---
 
-**Desenvolvido com ❤️ pela equipe Teddy Shortener**
+**Desenvolvido com ❤️ para o processo seletivo Teddy**
 
