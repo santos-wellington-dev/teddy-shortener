@@ -9,21 +9,20 @@ export const initializeAPM = (): void => {
   try {
     if (
       environment.NODE_ENV &&
-      allowedEnvironments.includes(environment.NODE_ENV)
+      allowedEnvironments.includes(environment.NODE_ENV) &&
+      environment.APM_ACTIVE === true
     ) {
       ElasticApmNode.start({
         serviceName: environment.SERVICE_NAME,
         serverUrl: environment.APM_SERVICE_URL,
         secretToken: environment.APM_ELASTIC_TOKEN,
         environment: environment.APM_SERVICE_ENVIRONMENT,
-        verifyServerCert: environment.APM_SERVICE_VERIFY_SERVER === 'true',
-        serverCaCertFile:
-          environment.APM_SERVICE_SERVER_CA_CERT_FILE === 'false'
-            ? ''
-            : environment.APM_SERVICE_SERVER_CA_CERT_FILE,
-        active: environment.APM_ACTIVE === 'true',
+        verifyServerCert: environment.APM_SERVICE_VERIFY_SERVER,
+        active: environment.APM_ACTIVE,
       });
       logger.info('APM iniciado com sucesso');
+    } else {
+      logger.info('APM não iniciado - APM_ACTIVE está desabilitado');
     }
   } catch (error) {
     logger.error(`Falha ao iniciar Elastic APM: ${error}`);

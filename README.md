@@ -23,12 +23,12 @@ Sistema de encurtamento de URLs desenvolvido em Node.js com TypeScript, seguindo
 
 ### Observabilidade
 - **Logs estruturados** com Winston
-- **APM (Application Performance Monitoring)** com Elastic APM
-- **Métricas de performance** e rastreamento de requisições
-- **Integração com Elasticsearch** para análise de logs
+- **Integração com Elasticsearch** para armazenamento de logs
+- **Middleware de logging** para registrar requisições HTTP
+- **Configuração preparada** para APM (Elastic APM) mas não ativamente implementada
 
 ### Qualidade de Código
-- **Testes unitários** e E2E com Jest
+- **Testes unitários** com Jest
 - **Validação de dados** com Zod
 - **Linting** com ESLint e Prettier
 - **Hooks de pre-commit** com Husky
@@ -57,7 +57,7 @@ Sistema de encurtamento de URLs desenvolvido em Node.js com TypeScript, seguindo
 
 ### 1. Clone o repositório
 ```bash
-git clone <url-do-repositorio>
+git clone https://github.com/wellSantos1334/teddy-shortener
 cd teddy-shortener
 ```
 
@@ -79,11 +79,6 @@ DB_USER=postgres
 DB_PASS=sua-senha-aqui
 DB_NAME=teddy_shortener
 DATABASE_URL=postgresql://postgres:sua-senha-aqui@db:5432/teddy_shortener
-
-# Configurações de Seeds
-SEEDS_ADMIN_NAME=Admin
-SEEDS_ADMIN_EMAIL=admin@teddy.com
-SEEDS_ADMIN_PASSWORD=admin123@Abcde
 
 # Configurações do APM (opcional)
 APM_SERVICE_URL=http://apm-server:8200
@@ -145,11 +140,6 @@ npm install
 npm run migration:run
 ```
 
-### Executar seeds
-```bash
-npm run seed
-```
-
 ### Executar em modo desenvolvimento
 ```bash
 npm run dev
@@ -159,9 +149,6 @@ npm run dev
 ```bash
 # Testes unitários
 npm run test:unit
-
-# Testes E2E
-npm run test:e2e
 
 # Cobertura de testes
 npm run test:unit-coverage
@@ -184,27 +171,12 @@ O projeto inclui os seguintes serviços:
 - Integração com Elasticsearch
 - Visualização através do Kibana
 
-### APM (Application Performance Monitoring)
-- Monitoramento de performance em tempo real
-- Rastreamento de requisições
-- Métricas de banco de dados
-- Alertas automáticos
+### Configuração de APM
 
-### Como configurar APM externo
+O APM está configurado para funcionar com os serviços locais do docker-compose. Para desabilitar o APM, configure:
 
-Para usar serviços como Elastic Cloud, Datadog, New Relic, etc:
-
-1. Configure as variáveis de ambiente:
 ```env
-APM_SERVICE_URL=https://seu-apm.externo.com
-APM_ELASTIC_TOKEN=seu-token-aqui
-APM_SERVICE_ENVIRONMENT=production
-APM_ACTIVE=true
-```
-
-2. Desabilite os serviços locais no docker-compose.yaml:
-```yaml
-# Comente ou remova as seções elasticsearch, apm-server, kibana
+APM_ACTIVE=false
 ```
 
 ## 🔒 Segurança
@@ -213,15 +185,12 @@ APM_ACTIVE=true
 - **Validação de dados** em todas as entradas
 - **Soft delete** para preservação de dados
 - **Sanitização** de inputs
-- **Rate limiting** (configurável)
 
 ## 🧪 Testes
 
-O projeto possui cobertura de testes abrangente:
+O projeto possui cobertura de testes unitários:
 
-- **Testes unitários**: Para casos de uso e lógica de negócio
-- **Testes E2E**: Para fluxos completos da API
-- **Testes de integração**: Para repositórios e controllers
+- **Testes de casos de uso**: Para lógica de negócio (autenticação, usuários, URLs encurtadas)
 
 ## 📈 Melhorias para Escalabilidade Horizontal
 
@@ -229,33 +198,11 @@ O projeto possui cobertura de testes abrangente:
 1. **Geração de códigos únicos**: Implementar algoritmo distribuído
 2. **Cache de URLs**: Redis para URLs mais acessadas
 3. **Load balancing**: Distribuição de carga entre instâncias
-4. **Banco de dados**: Read replicas e sharding
-5. **Filas**: Processamento assíncrono de métricas
+4. **Filas**: Processamento assíncrono de métricas
 
 ### Sugestões de Implementação
 - **Redis Cluster** para cache distribuído
-- **Kafka/RabbitMQ** para processamento de eventos
+- **RabbitMQ** para processamento de eventos
 - **CDN** para distribuição de conteúdo
 - **Microserviços** para separação de responsabilidades
 - **Kubernetes** para orquestração de containers
-
-## 🤝 Contribuição
-
-1. Fork o projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
-3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. Push para a branch (`git push origin feature/AmazingFeature`)
-5. Abra um Pull Request
-
-## 📝 Licença
-
-Este projeto está sob a licença ISC. Veja o arquivo `LICENSE` para mais detalhes.
-
-## 📞 Suporte
-
-Para dúvidas ou suporte, entre em contato através dos issues do repositório.
-
----
-
-**Desenvolvido com ❤️ para o processo seletivo Teddy**
-

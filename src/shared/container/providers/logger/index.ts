@@ -50,8 +50,6 @@ const transports: winston.transport[] = [
   }),
 ];
 
-// if (process.env.NODE_ENV !== 'development') {
-// }
 transports.push(esTransport);
 export const logger = winston.createLogger({
   transports,
