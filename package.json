@@ -27,8 +27,6 @@
     "test:e2e-coverage": "jest -c jest.e2e.config.ts -i --detectOpenHandles --forceExit --collectCoverage --runInBand",
     "test:e2e-verbose": "jest -c jest.e2e.config.ts $npm_config_path --runInBand -i --detectOpenHandles --forceExit --verbose",
     "swagger-autogen": "npm run ts-node-config swagger/swagger.ts",
-    "seed": "ts-node -r tsconfig-paths/register ./node_modules/typeorm-extension/bin/cli.cjs seed:run -d ./src/shared/infra/typeorm/index.ts",
-    "seed:prod": "ts-node -r tsconfig-paths/register ./node_modules/typeorm-extension/bin/cli.cjs seed:run -d ./build/shared/infra/typeorm/index.js",
     "prepare": "husky"
   },
   "license": "ISC",
