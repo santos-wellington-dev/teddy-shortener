@@ -93,7 +93,7 @@ docker-compose up -d
 
 O sistema estará disponível em:
 - **API**: http://localhost:5555
-- **Documentação Swagger**: http://localhost:5555/api-docs
+- **Documentação Swagger**: http://localhost:5555/api/docs/
 - **Elasticsearch**: http://localhost:9200
 - **Kibana**: http://localhost:5601
 - **APM Server**: http://localhost:8200
@@ -115,11 +115,6 @@ docker build -t teddy-api-img .
 docker run --name teddy-api -p 5555:5555 teddy-api-img
 ```
 
-## 📚 Documentação da API
-
-A documentação completa da API está disponível através do Swagger em:
-**http://localhost:5555/api-docs**
-
 ## 🎥 Vídeo Tutorial
 
 📹 **Como executar o projeto**: [Link do vídeo tutorial será adicionado aqui]
@@ -128,8 +123,8 @@ A documentação completa da API está disponível através do Swagger em:
 
 Para facilitar os testes da API, você pode baixar as collections do Postman:
 
-- **Collection**: [TeddyShortener.postman_collection.json](./TeddyShortener.postman_collection.json)
-- **Environment**: [Dev.postman_environment.json](./Dev.postman_environment.json)
+- **Collection**: [TeddyShortener.postman_collection.json](https://drive.google.com/file/d/1aSrzupPbIOKMwastzU0aC6cNJ_swcaf4/view?usp=drive_link)
+- **Environment**: [Dev.postman_environment.json](https://drive.google.com/file/d/1VFwFIP-0w9-0irohSY1_GKMZY0vaq0HM/view?usp=drive_link)
 
 ### Como usar as collections:
 
@@ -138,6 +133,11 @@ Para facilitar os testes da API, você pode baixar as collections do Postman:
 3. **Importe o environment** no Postman
 4. **Selecione o environment** "Dev" na interface do Postman
 5. **Execute as requisições** para testar a API
+
+### 🚀 Workspace do Postman
+
+Para facilitar ainda mais, você pode importar diretamente o workspace completo:
+- **Postman Workspace**: [Link do workspace será adicionado aqui]
 
 ### Principais Endpoints
 
