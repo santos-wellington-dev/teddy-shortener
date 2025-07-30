@@ -117,7 +117,7 @@ docker run --name teddy-api -p 5555:5555 teddy-api-img
 
 ## 🎥 Vídeo Tutorial
 
-📹 **Como executar o projeto**: [Link do vídeo tutorial será adicionado aqui]
+📹 **Como executar o projeto**: [Video tutorial como executar](https://youtu.be/gEQtuWuhq5s)
 
 ## 📋 Collections do Postman
 
@@ -137,7 +137,7 @@ Para facilitar os testes da API, você pode baixar as collections do Postman:
 ### 🚀 Workspace do Postman
 
 Para facilitar ainda mais, você pode importar diretamente o workspace completo:
-- **Postman Workspace**: [Link do workspace será adicionado aqui]
+- **Postman Workspace**: [Link do workspace](https://devmaps.postman.co/workspace/TeddyShortener~11fef41f-3cc7-41aa-b4e7-dbcd8488aa46/collection/28224960-33f442a4-1a8b-4f21-a1d0-cb1a1d924576?action=share&creator=28224960&active-environment=28224960-276a4795-c222-4bb5-8ade-1da0d0886966)
 
 ### Principais Endpoints
 
