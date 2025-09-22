@@ -49,7 +49,7 @@
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1",
     "tsyringe": "^4.10.0",
-    "typeorm": "^0.3.24",
+    "typeorm": "^0.3.27",
     "typeorm-extension": "^3.7.1",
     "uuid": "^11.1.0",
     "winston": "^3.17.0",
