@@ -38,7 +38,7 @@
     "date-fns": "^4.1.0",
     "date-fns-tz": "^3.2.0",
     "dotenv-safe": "^9.1.0",
-    "elastic-apm-node": "^4.13.0",
+    "elastic-apm-node": "^4.14.0",
     "express": "^5.1.0",
     "git-commit-msg-linter": "^5.0.8",
     "joi-translation-pt-br": "0.0.10",
